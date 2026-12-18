@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PetFoodHound Calculator</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="hdr">
+      <div class="brand">
+        <img src="icons/icon-32.png" alt="" width="24" height="24" />
+        <span>PetFood<b>Hound</b></span>
+      </div>
+      <span class="tag">Offline Calculator</span>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab active" id="tab-unit" role="tab" aria-selected="true">
+        Unit Price ($/lb)
+      </button>
+      <button type="button" class="tab" id="tab-monthly" role="tab" aria-selected="false">
+        Monthly Cost ($/mo)
+      </button>
+    </div>
+
+    <main class="body">
+      <section id="panel-unit">
+        <div class="row-2">
+          <label class="field">
+            <span>Total Price ($)</span>
+            <input type="number" id="price" min="0.01" step="0.01" value="54.99" />
+          </label>
+          <label class="field">
+            <span>Pack Count</span>
+            <input type="number" id="count" min="1" step="1" value="1" />
+          </label>
+        </div>
+
+        <div class="row-2">
+          <label class="field">
+            <span>Weight (per bag/can)</span>
+            <input type="number" id="weight" min="0.1" step="0.1" value="30" />
+          </label>
+          <label class="field">
+            <span>Unit</span>
+            <select id="unit">
+              <option value="lb" selected>Pounds (lb)</option>
+              <option value="oz">Ounces (oz)</option>
+              <option value="kg">Kilograms (kg)</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Product Format</span>
+          <select id="format">
+            <option value="dry-dog" selected>Dry Dog Kibble (~1,650 kcal/lb)</option>
+            <option value="dry-cat">Dry Cat Kibble (~1,650 kcal/lb)</option>
+            <option value="wet-dog">Wet / Canned Dog Food (~460 kcal/lb)</option>
+            <option value="wet-cat">Wet / Canned Cat Food (~460 kcal/lb)</option>
+            <option value="freeze-dried">Freeze-Dried Raw (~2,100 kcal/lb)</option>
+            <option value="air-dried">Air-Dried / Dehydrated (~2,000 kcal/lb)</option>
+            <option value="litter">Cat Litter (by weight)</option>
+          </select>
+        </label>
+
+        <div class="results">
+          <div class="res-main">
+            <span class="res-label">Real Price per Pound</span>
+            <strong class="res-big num" id="out-pplb">$1.83/lb</strong>
+          </div>
+          <div class="res-grid num">
+            <div class="res-cell">
+              <span>Per Ounce</span>
+              <strong id="out-ppoz">$0.11/oz</strong>
+            </div>
+            <div class="res-cell">
+              <span>Est. $/1k kcal</span>
+              <strong id="out-kcal">$1.11</strong>
+            </div>
+            <div class="res-cell">
+              <span>Net Weight</span>
+              <strong id="out-net">30.0 lb</strong>
+            </div>
+          </div>
+          <div class="bench" id="out-bench">Below US dry dog median ($2.29/lb) — Strong value</div>
+        </div>
+      </section>
+
+      <section id="panel-monthly" class="hidden">
+        <div class="row-2">
+          <label class="field">
+            <span>Pet Type</span>
+            <select id="pet">
+              <option value="dog" selected>Dog</option>
+              <option value="cat">Cat</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Pet Weight (lb)</span>
+            <input type="number" id="pet-weight" min="2" max="180" step="1" value="50" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Activity / Life Stage</span>
+          <select id="activity">
+            <option value="low">Indoor / Weight Control</option>
+            <option value="normal" selected>Average Adult</option>
+            <option value="active">Active / Working</option>
+            <option value="puppy">Puppy / Kitten</option>
+          </select>
+        </label>
+
+        <div class="results">
+          <div class="res-main">
+            <span class="res-label">Estimated 30-Day Cost</span>
+            <strong class="res-big green num" id="out-monthly">$38/mo</strong>
+          </div>
+          <div class="res-grid num">
+            <div class="res-cell">
+              <span>Daily Energy</span>
+              <strong id="out-kcal-day">1,148 kcal</strong>
+            </div>
+            <div class="res-cell">
+              <span>Bag Lasts</span>
+              <strong id="out-days">43 days</strong>
+            </div>
+            <div class="res-cell">
+              <span>Cost / Day</span>
+              <strong id="out-daily">$1.27</strong>
+            </div>
+          </div>
+          <div class="bench" id="out-mo-note">Uses your current bag price ($1.83/lb) and veterinary RER math.</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ftr">
+      <a href="https://petfoodhound.com" target="_blank" rel="noopener noreferrer">Compare 1,400+ US Prices ↗</a>
+      <a href="https://petfoodhound.com/dog-food-recalls" target="_blank" rel="noopener noreferrer">FDA Recalls</a>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
